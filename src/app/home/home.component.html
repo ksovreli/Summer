@@ -1,0 +1,16 @@
+<div class="search-container">
+  <input type="text" placeholder="Search for users..." [(ngModel)]="searchText" (ngModelChange)="search()">
+</div>
+
+  <div class="no-results" *ngIf="usersArr.length === 0">
+    <p>No users were found</p>
+    <span class="emoji">😕</span>
+  </div>
+
+<div class="user-container">
+  <div class="users" *ngFor="let el of usersArr" routerLink="/home/{{el.id}}">
+    <img [src]="el.image">
+    <h3>{{ el.firstName }} {{ el.lastName }}</h3>
+    <p>{{ el.email }}</p>
+  </div>
+</div>

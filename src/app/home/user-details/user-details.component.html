@@ -1,0 +1,35 @@
+<div *ngIf="singleUser" class="user-container">
+  <div class="users">
+    <div class="user-card">
+      <div class="user-image">
+        <img [src]="singleUser.image" alt="{{ singleUser.firstName }}">
+      </div>
+      <div class="user-details">
+        <h2>{{ singleUser.firstName }} {{ singleUser.lastName }}</h2>
+        <p>{{ singleUser.email }}</p>
+        <p>Username: {{ singleUser.username }}</p>
+        <p>Phone: {{ singleUser.phone }}</p>
+        <p>Age: {{ singleUser.age }}</p>
+        <p>Gender: {{ singleUser.gender }}</p>
+
+        <div *ngIf="singleUser.address" class="address">
+          <h3>Address</h3>
+          <p>{{ singleUser.address.address }}, {{ singleUser.address.city }}, {{ singleUser.address.state }} {{ singleUser.address.postalCode }}</p>
+        </div>
+
+        <div *ngIf="singleUser.company" class="company">
+          <h3>Company</h3>
+          <p>{{ singleUser.company.name }} - {{ singleUser.company.department }}</p>
+          <p>{{ singleUser.company.title }}</p>
+        </div>
+        <div class="button-container">
+            <button class="go-back" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i>Go Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="!singleUser">
+    Loading user details...
+</div>
